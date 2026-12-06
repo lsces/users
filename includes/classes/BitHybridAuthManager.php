@@ -2,9 +2,10 @@
 /**
  * Class that manages the base autentication method
  *
+ * Copyright (c) 2017 bitweaver.org
+ *
  * @package users
  * @subpackage auth
- * Copyright (c) 2017 bitweaver.org
  */
 
 namespace Bitweaver\Users;
