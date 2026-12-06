@@ -1,5 +1,8 @@
 <?php
 /**
+ * Shows a user's profile: the user given by user_id or login, else the user being viewed, else the
+ * logged-in user.
+ *
  * $Header$
  *
  * Copyright (c) 2004 bitweaver.org

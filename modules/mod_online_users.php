@@ -1,5 +1,8 @@
 <?php
 /**
+ * Lists the users active recently (time_buffer parameter in seconds, 900 by default) and counts
+ * them.
+ *
  * $Header$
  *
  * Copyright (c) 2004 bitweaver.org

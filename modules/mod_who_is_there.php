@@ -1,5 +1,7 @@
 <?php
 /**
+ * Lists the users currently online and counts the logged-in sessions.
+ *
  * $Header$
  *
  * Copyright (c) 2004 bitweaver.org

@@ -1,5 +1,8 @@
 <?php
 /**
+ * News since the user's last visit. Only does anything when the bitforums package is active (a
+ * legacy feature).
+ *
  * $Header$
  *
  * Copyright (c) 2004 bitweaver.org
