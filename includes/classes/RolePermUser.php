@@ -35,6 +35,13 @@ use Bitweaver\Liberty\LibertyContent;
 #[\AllowDynamicProperties]
 class RolePermUser extends RoleUser {
 
+	/**
+	 * The role each permission level is granted to on a new site, the initial scheme the base roles are created with.
+	 * A site can point a level at another role with a kernel_config row 'role_level_<level>' holding that role's id;
+	 * use getLevelRoles() to get the roles in force.
+	 */
+	public const LEVEL_ROLES = [ 'basic' => ANONYMOUS_TEAM_ID, 'registered' => 3, 'editors' => 2, 'admin' => 1 ];
+
 	public $mPerms;
 	public $mPermsOverride;
 
@@ -825,6 +832,26 @@ class RolePermUser extends RoleUser {
 			}
 		}
 
+		return $ret;
+	}
+
+	/**
+	 * getLevelRoles the role each permission level is granted to on this site: LEVEL_ROLES unless a
+	 * kernel_config row 'role_level_<level>' names another role that exists. Read from the database
+	 * directly because getConfig() is blocked while the installer runs.
+	 *
+	 * @return array level => role_id
+	 */
+	public function getLevelRoles() {
+		$ret = self::LEVEL_ROLES;
+		foreach( array_keys( $ret ) as $level ) {
+			$roleId = $this->mDb->getOne( "SELECT r.`role_id` FROM `".BIT_DB_PREFIX."kernel_config` c
+				INNER JOIN `".BIT_DB_PREFIX."users_roles` r ON r.`role_id` = CAST( c.`config_value` AS INTEGER )
+				WHERE c.`config_name` = ?", [ 'role_level_'.$level ] );
+			if( $roleId !== false && $roleId !== null && $roleId !== '' ) {
+				$ret[$level] = (int)$roleId;
+			}
+		}
 		return $ret;
 	}
 

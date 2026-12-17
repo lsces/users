@@ -38,10 +38,7 @@
 						<td>{if $unassignedPerms.$p|default:false}{biticon ipackage="icons" iname="dialog-warning" iexplain="Unassigned Permission"}{/if}</td>
 						<td title="{$perm.perm_desc}"><abbr title="{$perm.perm_desc}">{$p}</abbr></td>
 						{foreach from=$allRoles item=role}
-							{if     $perm.perm_level == 'admin'     }{assign var=id value=1}
-							{elseif $perm.perm_level == 'editors'   }{assign var=id value=2}
-							{elseif $perm.perm_level == 'registered'}{assign var=id value=3}
-							{elseif $perm.perm_level == 'basic'     }{assign var=id value=-1}{/if}
+							{assign var=id value=$levelRoles[$perm.perm_level]|default:false}
 
 							{if $id == $role.role_id && !$role.perms.$p|default:false}
 								{assign var=class value="prio5"}

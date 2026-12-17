@@ -39,6 +39,7 @@ if(( $unassignedPerms = $gBitUser->getUnassignedPerms() )) {
 }
 
 $gBitSmarty->assign( 'allPerms', $allPerms );
+$gBitSmarty->assign( 'levelRoles', $gBitUser->getLevelRoles() );
 $gBitSmarty->assign( 'allRoles', $allRoles );
 $gBitSmarty->assign( 'permPackages', $gBitUser->getPermissionPackages() );
 $gBitSmarty->assign( 'feedback', $feedback );
